@@ -1,0 +1,8 @@
+# Requisitos del proyecto (Tarea 3 - ConvNeXt)
+# Probado con Python 3.14 sobre CPU.
+torch==2.15.0
+torchvision==0.29.2
+numpy>=2.0
+matplotlib>=3.10
+pyarrow>=20          # conversion del dataset CIFAR-10 (parquet -> formato oficial)
+pillow>=11.0

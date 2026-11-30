@@ -1,0 +1,14 @@
+
+=== cnn_block_cifar | params 24.36M | 0.082 GMACs | device cpu ===
+train: 20000 | val: 5000 | test: 10000
+
+ep   1/8 | lr 9.98e-04 | train loss 2.175 acc 17.78% | val loss 3.205 acc 17.06% | 18m 05s  * best
+ep   2/8 | lr 9.34e-04 | train loss 2.001 acc 25.53% | val loss 1.930 acc 26.18% | 17m 55s  * best
+ep   3/8 | lr 7.90e-04 | train loss 1.944 acc 28.09% | val loss 1.865 acc 28.98% | 16m 28s  * best
+ep   4/8 | lr 5.92e-04 | train loss 1.925 acc 29.11% | val loss 2.198 acc 21.34% | 15m 41s
+ep   5/8 | lr 3.78e-04 | train loss 1.898 acc 31.97% | val loss 1.991 acc 26.44% | 17m 15s
+ep   6/8 | lr 1.88e-04 | train loss 1.886 acc 32.09% | val loss 2.028 acc 26.48% | 18m 46s
+ep   7/8 | lr 5.70e-05 | train loss 1.855 acc 34.41% | val loss 1.729 acc 34.46% | 13m 42s  * best
+ep   8/8 | lr 1.00e-05 | train loss 1.849 acc 33.50% | val loss 1.707 acc 35.20% | 12m 33s  * best
+
+== MEJOR val acc: 35.20% (epoca 8) | TEST acc: 34.51% | tiempo 130m 30s ==

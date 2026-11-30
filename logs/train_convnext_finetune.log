@@ -1,0 +1,11 @@
+Continuando desde results/convnext_cifar/best.pth (epoca 9)
+
+=== convnext_cifar | params 12.21M | 0.035 GMACs | device cpu ===
+train: 20000 | val: 5000 | test: 10000
+
+ep   9/12 | lr 7.25e-04 | train loss 1.535 acc 52.33% | val loss 1.301 acc 53.52% | 16m 33s
+ep  10/12 | lr 3.40e-04 | train loss 1.483 acc 55.02% | val loss 1.251 acc 55.08% | 19m 31s  * best
+ep  11/12 | lr 9.49e-05 | train loss 1.450 acc 55.97% | val loss 1.239 acc 55.70% | 22m 58s  * best
+ep  12/12 | lr 1.00e-05 | train loss 1.421 acc 57.35% | val loss 1.236 acc 55.68% | 11m 34s
+
+== MEJOR val acc: 55.70% (epoca 11) | TEST acc: 54.46% | tiempo 70m 40s ==

@@ -1,0 +1,19 @@
+Modelo      : convnext_cifar
+Accuracy    : 54.46%  (macro-F1 54.12%)
+Imagenes    : 10000
+----------------------------------------------------------
+clase        precision    recall        F1   soporte
+avion             59.3      60.4      59.8      1000
+automovil         62.5      66.0      64.2      1000
+ave               43.7      45.9      44.8      1000
+gato              40.4      34.5      37.2      1000
+perro             50.6      40.4      44.9      1000
+rana              46.7      45.1      45.9      1000
+camion            54.2      64.0      58.7      1000
+barco             60.8      60.6      60.7      1000
+camioneta         64.8      70.8      67.7      1000
+tractor           57.8      56.9      57.4      1000
+----------------------------------------------------------
+Confusiones mas frecuentes:
+     tractor -> automovil  218 imagenes
+        gato -> rana       213 imagenes

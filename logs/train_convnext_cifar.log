@@ -1,0 +1,14 @@
+
+=== convnext_cifar | params 12.21M | 0.035 GMACs | device cpu ===
+train: 20000 | val: 5000 | test: 10000
+
+ep   1/8 | lr 3.99e-03 | train loss 2.067 acc 27.51% | val loss 1.848 acc 33.16% | 9m 55s  * best
+ep   2/8 | lr 3.74e-03 | train loss 1.921 acc 34.27% | val loss 1.658 acc 39.98% | 13m 40s  * best
+ep   3/8 | lr 3.15e-03 | train loss 1.808 acc 39.55% | val loss 1.553 acc 43.60% | 14m 12s  * best
+ep   4/8 | lr 2.36e-03 | train loss 1.723 acc 43.61% | val loss 1.441 acc 48.04% | 14m 36s  * best
+ep   5/8 | lr 1.49e-03 | train loss 1.647 acc 47.06% | val loss 1.380 acc 49.66% | 9m 18s  * best
+ep   6/8 | lr 7.27e-04 | train loss 1.578 acc 49.99% | val loss 1.320 acc 51.80% | 6m 15s  * best
+ep   7/8 | lr 1.99e-04 | train loss 1.525 acc 52.77% | val loss 1.286 acc 53.34% | 4m 39s  * best
+ep   8/8 | lr 1.00e-05 | train loss 1.502 acc 53.60% | val loss 1.277 acc 53.54% | 6m 06s  * best
+
+== MEJOR val acc: 53.54% (epoca 8) | TEST acc: 53.41% | tiempo 78m 47s ==
