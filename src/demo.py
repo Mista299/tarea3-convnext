@@ -10,6 +10,7 @@ Uso:
 from __future__ import annotations
 
 import argparse
+import random
 import sys
 from pathlib import Path
 
@@ -52,6 +53,8 @@ def main() -> None:
     p.add_argument("--image", default=None, help="ruta a una imagen; si no, se toma una de prueba")
     p.add_argument("--data-root", default="data")
     p.add_argument("--seed", type=int, default=0)
+    p.add_argument("--index", type=int, default=None,
+                   help="indice de la imagen de prueba (0-9999); si no, una al azar")
     args = p.parse_args()
 
     run_dir = Path(args.run)
@@ -72,10 +75,16 @@ def main() -> None:
         x = preprocess(args.image).unsqueeze(0)
         print(f"Imagen: {args.image}")
     else:
-        torch.manual_seed(args.seed)
-        x, y = next(iter(test_loader))
-        real = classes[int(y[0])]
-        print(f"Imagen aleatoria del conjunto de prueba (clase real: {real})")
+        # imagen concreta del conjunto de prueba (aleatoria si no se indica --index)
+        _, _, test_loader, classes = get_cifar10_loaders(
+            root=args.data_root, batch_size=1, test_batch_size=1, workers=0,
+            train_subset=8, val_size=8, download=False,
+        )
+        idx = args.index if args.index is not None else random.Random(args.seed).randrange(10000)
+        x, y = next(iter(torch.utils.data.Subset(test_loader.dataset, [idx])))
+        x = x.unsqueeze(0)
+        real = classes[int(y)]
+        print(f"Imagen #{idx} del conjunto de prueba (clase real: {real})")
 
     with torch.no_grad():
         probs = F.softmax(model(x), dim=1)[0]
