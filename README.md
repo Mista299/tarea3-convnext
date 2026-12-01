@@ -29,7 +29,11 @@ trabajo3/
 │   ├── train.py                   entrenamiento (AdamW, coseno, LayerScale, DropPath)
 │   ├── evaluate.py                prueba funcional: accuracy, macro-F1, confusión
 │   ├── visualize.py               Grad-CAM y rejillas de predicciones
+│   ├── gradcam.py                 Grad-CAM (etapa 2) y superposición de saliencia
+│   ├── demo.py                    predicción por consola (una imagen o una de test)
+│   ├── serve.py                   servidor de la demo web interactiva
 │   └── utils.py                   semilla, métricas, checkpoint, registro
+├── web/                           frontend de la demo (HTML + CSS + JS, sin deps)
 ├── scripts/
 │   ├── fetch_cifar10.py           descarga CIFAR-10 (espejo de Hugging Face → formato oficial)
 │   ├── layer_table.py             tabla de capas con formas y parámetros exactos
@@ -110,7 +114,17 @@ convertirlo: el formato oficial de CIFAR-10 aplana cada imagen por planos de can
 (R, G, B) y un orden equivocado produce imágenes de ruido que el modelo no puede
 aprender.
 
-### 2.6 Presentación
+### 2.6 Demo web interactiva (para la exposición)
+
+```bash
+python src/serve.py --port 8000     # abrir http://127.0.0.1:8000
+```
+
+Página única con: predicción en vivo (arrastrá una imagen → probabilidades + Grad-CAM),
+matriz de confusión interactiva, métricas por clase, curvas de entrenamiento, protocolo
+real y comparación con el control. Solo usa la librería estándar para el servidor.
+
+### 2.7 Presentación
 
 ```bash
 cd slides && node compile.js ./output/ConvNeXt_Tarea3.pptx
@@ -190,6 +204,11 @@ El control, con el doble de parámetros y sin LayerScale ni DropPath, además
 sobreajusta antes: su validación se hunde entre las épocas 3 y 6 mientras el
 entrenamiento sigue bajando. Los valores por época están en `results/*/history.json` y se reflejan en
 la diapositiva 15.
+
+**Demo interactiva:** `python src/serve.py --port 8000` levanta una página web con la
+predicción en vivo (imagen → probabilidades + mapa de saliencia), la matriz de confusión
+interactiva, las métricas por clase, las curvas y el protocolo. Es el apoyo visual para
+la exposición: `python src/demo.py` hace lo mismo por consola.
 
 Ver `logs/evaluate.log` para el detalle por clase y `figures/07_confusion.png` para la
 matriz de confusión normalizada.

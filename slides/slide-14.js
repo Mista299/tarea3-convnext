@@ -18,8 +18,9 @@ function createSlide(pres, theme) {
     altText: "Mapas de saliencia Grad-CAM sobre imágenes del conjunto de prueba"
   });
   slide.addText(
-    "Grad-CAM sobre la última etapa: el mapa de calor marca las zonas que la red "
-    + "usa para decidir (arriba la imagen, abajo el mapa de saliencia superpuesto).",
+    "Grad-CAM sobre la etapa 2 (la última con resolución espacial útil en 32×32): "
+    + "el mapa de calor marca las zonas que la red usa para decidir. "
+    + "Arriba la imagen, abajo el mapa de saliencia superpuesto.",
     { x: 0.42, y: 2.92, w: 6.35, h: 0.40, margin: 0, fontSize: 9.5,
       fontFace: C.FONT_B, color: C.MUTED }
   );

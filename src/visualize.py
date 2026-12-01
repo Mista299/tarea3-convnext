@@ -23,10 +23,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 import torch
 import torch.nn.functional as F
+from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from data import CIFAR10_MEAN, CIFAR10_STD, get_cifar10_loaders  # noqa: E402
+from gradcam import GradCAM, overlay_cam  # noqa: E402
 from model import build_model  # noqa: E402
 from utils import ensure_dir, save_json  # noqa: E402
 
@@ -55,8 +57,9 @@ class GradCAM:
         self.activations = None
         self.gradients = None
         self._handles = []
-        # La ultima etapa (stages.3) produce el mapa de caracteristicas final.
-        last_stage = model.stages[-1][-1]
+        # La etapa 2 (4x4) es la ultima con resolucion espacial util en CIFAR-10:
+        # la etapa 4 es 1x1 y su mapa de saliencia seria constante.
+        last_stage = model.stages[-3][-1]
         self._handles.append(last_stage.dwconv.register_forward_hook(self._save_activation))
         self._handles.append(last_stage.dwconv.register_full_backward_hook(self._save_gradient))
 
@@ -144,9 +147,7 @@ def main() -> None:
                      fontsize=8, color=C_SECOND if ok else C_ACCENT,
                      fontweight="bold" if not ok else "normal")
         ax2 = axes[1, i]
-        ax2.imshow(denormalize(x[i]))
-        ax2.imshow(np.kron(cam, np.ones((3, 3, 1))), cmap="jet", alpha=0.55,
-                    extent=(0, 32, 0, 32))
+        ax2.imshow(overlay_cam(Image.fromarray(denormalize(x[i])), cam))
         ax2.axis("off")
         ax2.set_xlabel(f"{probs[i].max():.0%}", fontsize=7.5, color=C_PRIMARY)
     axes[0, 0].set_ylabel("entrada", fontsize=8.5, color=C_PRIMARY)

@@ -16,6 +16,7 @@
 | Frases ancla | Cada persona tiene 3 frases ancla (en negrilla en el guion). Son el "esqueleto" si se traban. |
 | No leer | Las diapositivas ya tienen los datos: el guion es para lo que NO está escrito. |
 | Respaldo | Si algo falla: PDF de la presentación en la misma carpeta (`slides/output/`). |
+| Demo en vivo | `python src/serve.py --port 8000` levanta la demo web (predicción en vivo + estadísticas) para acompañar la diapositiva 14. |
 | Señuelo de tiempo | Si van atrasado, se salta la diapositiva 14 (Grad-CAM) y se cierra en la 15. |
 
 **Tabla de tiempos (objetivo)**
@@ -267,6 +268,10 @@
 *(No leer las 10 barras: señalar los dos o tres puntos correspondientes a la derecha.)*
 
 ### Diapositiva 14 · Prueba funcional con Grad-CAM — 0:40
+
+> *Si hay proyector con navegador: se abre la demo (`python src/serve.py`) en otra
+> ventana y se arrastra una imagen cualquiera; la predicción y el mapa de saliencia
+> salen en ~100 ms.*
 
 > "Además de las métricas, queríamos verificar que la red mira el objeto y no el fondo.
 > Para eso usamos **Grad-CAM**: se toma el gradiente de la clase predicha respecto a la

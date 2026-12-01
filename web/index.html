@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ConvNeXt · Demostración interactiva</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23264653'/><text x='16' y='23' font-size='18' font-family='Arial' font-weight='bold' fill='%23E9C46A' text-anchor='middle'>C</text></svg>">
+<link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="top-inner">
+    <div class="brand">
+      <span class="brand-name">ConvNeXt</span>
+      <span class="brand-sub">la convolución que aprendió de los Transformers</span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ================= DEMO ================= -->
+  <section class="card" id="sec-demo">
+    <div class="card-head">
+      <h2>Probá el modelo</h2>
+      <p>Arrastrá una imagen o elegí una del conjunto de prueba. La red la redimensiona a
+         32×32 y devuelve sus 10 probabilidades, con el mapa de saliencia (Grad-CAM).</p>
+    </div>
+
+    <div class="demo-grid">
+      <div class="demo-left">
+        <label class="drop" id="drop">
+          <input type="file" id="file" accept="image/*" hidden>
+          <span class="drop-icon">⬆</span>
+          <span class="drop-title">Soltá una imagen acá</span>
+          <span class="drop-sub">o hacé clic para elegir un archivo</span>
+        </label>
+        <div class="samples">
+          <div class="samples-head">Ejemplos del conjunto de prueba</div>
+          <div class="sample-row" id="samples"></div>
+        </div>
+      </div>
+
+      <div class="demo-right">
+        <div class="result">
+          <div class="result-visual">
+            <img id="preview" alt="Imagen analizada" hidden>
+            <img id="cam" alt="Mapa de saliencia Grad-CAM" hidden>
+            <div class="result-empty" id="resultEmpty">
+              <span>Esperando una imagen…</span>
+            </div>
+          </div>
+          <div class="result-info">
+            <div class="pred" id="pred">—</div>
+            <div class="pred-meta" id="predMeta">El modelo no se ha ejecutado todavía</div>
+            <div class="probs" id="probs"></div>
+            <label class="toggle">
+              <input type="checkbox" id="showCam" checked>
+              <span>Mostrar mapa de saliencia (Grad-CAM)</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= RESULTADOS ================= -->
+  <section class="card" id="sec-results">
+    <div class="card-head">
+      <h2>Qué aprendió la red</h2>
+      <p>Evaluación sobre las 10 000 imágenes del conjunto de prueba de CIFAR-10,
+         con el checkpoint de mejor validación.</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Matriz de confusión <small>(% por fila, clase real → clase predicha)</small></h3>
+        <div class="cm-wrap"><div id="confusion" class="cm"></div></div>
+        <div class="legend">
+          <span class="lg-label">0 %</span>
+          <span class="lg-bar"></span>
+          <span class="lg-label">100 %</span>
+        </div>
+      </div>
+      <div>
+        <h3 class="sub">Métricas por clase</h3>
+        <div id="perclass" class="perclass"></div>
+      </div>
+    </div>
+
+    <div class="notes" id="notes"></div>
+  </section>
+
+  <!-- ================= ENTRENAMIENTO ================= -->
+  <section class="card" id="sec-train">
+    <div class="card-head">
+      <h2>Cómo entrenó</h2>
+      <p>Curvas de aprendizaje del modelo final y protocolo de ejecución.</p>
+    </div>
+
+    <div class="two-col">
+      <div>
+        <h3 class="sub">Pérdida por época</h3>
+        <div id="chartLoss" class="chart"></div>
+        <h3 class="sub">Exactitud por época</h3>
+        <div id="chartAcc" class="chart"></div>
+      </div>
+      <div>
+        <h3 class="sub">Protocolo real</h3>
+        <div class="protocol" id="protocol"></div>
+        <h3 class="sub">Lectura de las curvas</h3>
+        <p class="note">La validación sigue por detrás del entrenamiento durante todo el
+           entrenamiento: con este presupuesto no hay sobreajuste. La curva del control
+           (naranja) sí se hunde entre las épocas 3 y 6.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= COMPARACIÓN ================= -->
+  <section class="card" id="sec-compare">
+    <div class="card-head">
+      <h2>ConvNeXt frente al control</h2>
+      <p>Misma macro-arquitectura, mismos datos y mismo calendario; lo único que cambia
+         es el diseño del bloque.</p>
+    </div>
+    <div class="compare" id="compare"></div>
+    <div class="notes" id="compareNotes"></div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  Tarea 3 · ConvNeXt (Liu et al., CVPR 2022) · Equipo 03 ·
+  <code>python src/serve.py</code>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
