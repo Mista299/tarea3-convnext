@@ -61,16 +61,18 @@ def main() -> None:
         model_name = json.loads((run_dir / "summary.json").read_text())["model"]
     model = load_model(model_name, run_dir)
 
+    # Los nombres de clase siempre se cargan (tambien en modo imagen)
+    _, _, test_loader, classes = get_cifar10_loaders(
+        root=args.data_root, batch_size=8, test_batch_size=8, workers=0,
+        train_subset=8, val_size=8, download=False,
+    )
+
     real = None
     if args.image:
         x = preprocess(args.image).unsqueeze(0)
         print(f"Imagen: {args.image}")
     else:
         torch.manual_seed(args.seed)
-        _, _, test_loader, classes = get_cifar10_loaders(
-            root=args.data_root, batch_size=8, test_batch_size=8, workers=0,
-            train_subset=8, val_size=8, download=False,
-        )
         x, y = next(iter(test_loader))
         real = classes[int(y[0])]
         print(f"Imagen aleatoria del conjunto de prueba (clase real: {real})")
