@@ -51,8 +51,8 @@ function createSlide(pres, theme) {
   const kpis = [
     ["Exactitud en test", DATA.testAcc + " %", "10 000 imágenes de prueba"],
     ["Macro-F1", DATA.macroF1 + " %", "promedio de las 10 clases"],
-    ["Mejor época", String(DATA.bestEpoch), "seleccionada con validación"],
-    ["Tiempo de entrenamiento", DATA.trainTime, "CPU, 20 000 imágenes"]
+    ["Mejor época", String(DATA.bestEpoch) + " de " + DATA.epochsDone, "seleccionada con validación"],
+    ["Tiempo de entrenamiento", DATA.trainTime, DATA.epochsDone + " épocas · " + DATA.trainSize.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " imágenes · CPU"]
   ];
   let x = C.M + 0.28;
   for (const [t, v, d] of kpis) {
@@ -66,7 +66,7 @@ function createSlide(pres, theme) {
     });
     slide.addText(d, {
       x, y: 4.54, w: 2.05, h: 0.3, margin: 0,
-      fontSize: 8.5, fontFace: C.FONT_B, color: "FFFFFF"
+      fontSize: 8, fontFace: C.FONT_B, color: "FFFFFF"
     });
     x += 2.16;
   }

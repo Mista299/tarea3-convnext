@@ -1,0 +1,10 @@
+source .venv/bin/activate
+python src/demo.py --run results/convnext_cifar --model convnext_cifar
+(verás que el prompt cambia a (.venv)). O sin activar, calling the venv's interpreter directly:
+.venv/bin/python src/demo.py --run results/convnext_cifar --model convnext_cifar
+Para salir del venv: deactivate.
+Nota importante: .venv/ está en el .gitignore, así que no está en el repo. Si clonás el proyecto en otra máquina o en otra carpeta, tenés que crearlo de nuevo:
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+Ahí también tenés que instalar pptxgenjs para regenerar las diapositivas (solo si vas a recompilar la presentación):
+npm install -g pptxgenjs

@@ -149,7 +149,7 @@ Variantes verificadas:
 |---|---|
 | CIFAR-10 en vez de MNIST | MNIST está vetado en la enunciación. |
 | Validación aparte (5 000) y test intacto (10 000) | Selección del checkpoint sin tocar el test. |
-| 12 épocas y 20 000 imágenes | El equipo es CPU compartido; el calendario completo del paper (300 épocas) cabe en `--epochs 300` y está documentado en el código. |
+| 12 épocas (8 + 4 de afinamiento) y 20 000 imágenes | El equipo es CPU compartido; el calendario completo del paper (300 épocas) cabe en `--epochs 300` y está documentado en el código. |
 | Sin Mixup/CutMix y augmentación ligera | Con un calendario corto, la regularización fuerte retrasa la convergencia. El recipe completo está en `src/train.py` (activable con `--mixup-prob 0.5 --aug full`). |
 | lr 4e-3 para ConvNeXt, 1e-3 para el control | Cada familia se entrena con su receta estándar: AdamW + wd 0,05 para ConvNeXt (sin decaimiento en sesgos y γ); el control tiene BatchNorm, que necesita una lr menor. |
 | Mismo subconjunto, batch, épocas y optimizador para ambos modelos | La comparación aísla el **diseño del bloque**, no el presupuesto. |
@@ -167,7 +167,7 @@ Ejecución de referencia (`results/convnext_cifar/summary.json`, `results/evalua
 | Mejor época (validación) | 11 de 12 |
 | Parámetros | 12,21 M |
 | MACs por imagen | 0,035 G |
-| Tiempo de entrenamiento (CPU) | ~93 min (12 épocas, 20 000 imágenes) |
+| Tiempo de entrenamiento (CPU) | **2 h 29 min** (78 min 47 s de 8 épocas + 70 min 40 s de 4 épocas de afinamiento) |
 
 Curvas: la pérdida baja de forma sostenida (2,07 → 1,24) y la exactitud de validación
 sube de 33 % a 55,7 %; en todo momento la validación sigue por detrás del

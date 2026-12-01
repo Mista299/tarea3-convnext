@@ -224,7 +224,8 @@
 > calentamiento; *label smoothing* 0,1; *drop path* 0,1; y el LayerScale inicializado
 > en uno por un millón.
 >
-> Lo ajustamos al equipo: entrenamos **doce épocas sobre CPU** (8 más 4 de afinamiento), así que desactivamos
+> Lo ajustamos al equipo: entrenamos **doce épocas sobre CPU** (8 más 4 de afinamiento), sobre
+> **20 000 imágenes**, en **2 horas y media** de CPU compartida; así que desactivamos
 > la mezcla Mixup/CutMix y usamos una aumentación más ligera, porque con un calendario
 > corto la regularización fuerte retrasa la convergencia. Eso está documentado en el código."
 
@@ -241,8 +242,9 @@
 > coseno de la tasa de aprendizaje: cuando el paso se hace pequeño, el modelo se estabiliza.
 >
 > Abajo están los números de esta corrida: **54,5 % de exactitud sobre el conjunto de
-> prueba**, un macro-F1 de **54,1 %**, la época 11 como la mejor, y 93 minutos de
-> entrenamiento en CPU. El modelo todavía está aprendiendo: con más épocas sube, y esa
+> prueba**, un macro-F1 de **54,1 %**, la época 11 de 12 como la mejor, y **2 horas 29
+> minutos** de entrenamiento en CPU compartida (78 minutos las primeras 8 épocas y 70
+> minutos las 4 de afinamiento). El modelo todavía está aprendiendo: con más épocas sube, y esa
 > es justamente la limitación que comento al final."
 
 *(Señalar el panel azul de abajo con los cuatro indicadores.)*

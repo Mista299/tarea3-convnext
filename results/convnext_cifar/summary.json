@@ -7,7 +7,7 @@
   "best_val_acc": 55.7,
   "test_acc": 54.46,
   "test_loss": 1.2684092531204223,
-  "total_time_s": 5570.740365848541,
+  "total_time_s": 8967,
   "train_size": 20000,
   "test_size": 10000,
   "hyperparams": {
@@ -39,5 +39,9 @@
     "device": "auto",
     "resume": "results/convnext_cifar/best.pth"
   },
-  "note": "12 epocas: 8 con cosine de 8 epocas + 4 de afinamiento (--resume, cosine de 12)"
+  "note": "12 epocas en total: 8 con cosine de 8 epocas + 4 de afinamiento (--resume, cosine de 12). 20 000 imagenes de entrenamiento.",
+  "time_breakdown": {
+    "8_epochs_s": 4727,
+    "finetune_4_epochs_s": 4240
+  }
 }

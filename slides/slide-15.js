@@ -33,7 +33,9 @@ function createSlide(pres, theme) {
       + "doble de parámetros (" + DATA.cnnParamsM + " M) y más del doble del costo "
       + "computacional (" + DATA.cnnGmacsG + " GMACs).",
     "El resultado final sobre el conjunto de prueba es " + DATA.testAcc + " % de exactitud "
-      + "y " + DATA.macroF1 + " de macro-F1, con " + DATA.epochsDone + " épocas de entrenamiento en CPU.",
+      + "y " + DATA.macroF1 + " de macro-F1, con " + DATA.epochsDone + " épocas sobre "
+      + DATA.trainSize.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " imágenes "
+      + "(" + DATA.trainTime + " de CPU compartida).",
     "Los errores se concentran en pares semánticamente cercanos, que es lo esperable "
       + "en un calendario de entrenamiento corto."
   ];

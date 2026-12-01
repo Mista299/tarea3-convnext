@@ -38,6 +38,14 @@ const valAt = (hist, ep) =>
 const fmt = (v, dec = 2) =>
   v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toFixed(dec).replace(".", ",");
 
+/** Tiempo de entrenamiento en formato legible (h + min). */
+function humanTime(seconds) {
+  if (!seconds) return "—";
+  const m = Math.round(seconds / 60);
+  if (m < 60) return `${m} min`;
+  return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
+}
+
 const DATA = {
   ready: !!evalRes,
 
@@ -53,8 +61,9 @@ const DATA = {
   // --- entrenamiento ---
   epochsDone: sumNext ? sumNext.epochs
     : (histNext && histNext.train_loss ? histNext.train_loss.length : 0),
-  trainSize: sumNext ? sumNext.trainSize : 20000,
-  trainTime: sumNext ? `${Math.round(sumNext.total_time_s / 60)} min` : "—",
+  trainSize: sumNext ? sumNext.train_size : 20000,
+  trainTime: humanTime(sumNext ? sumNext.total_time_s : 0),
+  trainTimeShort: sumNext ? `${Math.round(sumNext.total_time_s / 60)} min` : "—",
   bestEpoch: sumNext ? sumNext.best_epoch : "—",
   paramsM: sumNext ? fmt(sumNext.params_M) : "12,21",
   gmacsG: sumNext ? fmt(sumNext.gmacs_G, 3) : "0,035",

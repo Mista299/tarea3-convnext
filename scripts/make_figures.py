@@ -272,6 +272,17 @@ def fig_depthwise() -> None:
 #  05. Pipeline de datos y entrenamiento  (se muestra a 9.16 x 2.35 pulgadas)
 # --------------------------------------------------------------------------- #
 def fig_pipeline() -> None:
+    # protocolo real: se lee de results/ para que la figura no se desincronice
+    ep, imgs, mins = 12, "20 000", "2 h 29 min"
+    s = RESULTS / "convnext_cifar" / "summary.json"
+    if s.exists():
+        d = json.loads(s.read_text())
+        ep = d.get("epochs", ep)
+        imgs = f"{d.get('train_size', 20000):,}".replace(",", " ")
+        t = d.get("total_time_s", 0)
+        mins = (f"{int(t // 3600)} h {int(t % 3600 // 60):02d} min" if t >= 3600
+                else f"{round(t / 60)} min")
+
     fig, ax = plt.subplots(figsize=(9.16, 2.30))
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 2.3)
@@ -279,26 +290,29 @@ def fig_pipeline() -> None:
 
     pasos = [
         ("CIFAR-10", "50 000 train\n10 000 test", C_PRIMARY, "#FFFFFF"),
-        ("Division", "20 000 train\n5 000 validacion", C_SOFT, C_PRIMARY),
-        ("Augmentacion", "recorte + volteo\n+ RandAugment", C_SOFT, C_PRIMARY),
-        ("Batches", "128 imagenes\nshuffle", C_SOFT, C_PRIMARY),
-        ("Entrenamiento", "AdamW + coseno\n+ LayerScale", C_SECOND, "#FFFFFF"),
-        ("Evaluacion", "matriz de confusion\nGrad-CAM", C_ACCENT, "#FFFFFF"),
+        ("División", f"{imgs} train\n5 000 validación", C_SOFT, C_PRIMARY),
+        ("Augmentación", "recorte + volteo\n+ RandAugment", C_SOFT, C_PRIMARY),
+        ("Batches", "128 imágenes\nshuffle", C_SOFT, C_PRIMARY),
+        ("Entrenamiento", f"AdamW + coseno\n{ep} épocas · {mins}", C_SECOND, "#FFFFFF"),
+        ("Evaluación", "matriz de confusión\nGrad-CAM", C_ACCENT, "#FFFFFF"),
     ]
     w, gap = 1.42, 0.31
     x = 0.06
     for i, (t1, t2, fc, tc) in enumerate(pasos):
-        box(ax, x, 0.78, w, 0.92, t1, t2, fc=fc, ec=C_PRIMARY, tc=tc, fs=8.4)
+        fs = 7.8 if i in (4, 5) else 8.4      # cuadros con mas texto
+        box(ax, x, 0.78, w, 0.92, t1, t2, fc=fc, ec=C_PRIMARY, tc=tc, fs=fs)
         if i < len(pasos) - 1:
             arrow(ax, x + w, 1.24, x + w + gap, 1.24)
         x += w + gap
 
     ax.text(5.0, 2.05, "Pipeline de la implementación", ha="center", fontsize=8.4,
             color=C_GREY, style="italic")
-    ax.text(0.06, 0.16, "CIFAR-10 en lugar de MNIST (vetado en la enunciación). "
-                        "De los 45 000 de entrenamiento se usa un subconjunto de 20 000; "
-                        "el test queda intacto.",
-            ha="left", fontsize=7.4, color=C_PRIMARY)
+    ax.text(0.06, 0.30, f"PROTOCOLO REAL:  {imgs} imágenes de entrenamiento  ·  {ep} épocas  ·  "
+                        f"{mins} en CPU compartida  ·  batch 128",
+            ha="left", fontsize=7.6, fontweight="bold", color=C_PRIMARY)
+    ax.text(0.06, 0.08, "CIFAR-10 en lugar de MNIST (vetado en la enunciación). "
+                        "El test (10 000) queda intacto para la evaluación final.",
+            ha="left", fontsize=7.2, color=C_GREY)
     save(fig, "05_pipeline.png")
 
 
